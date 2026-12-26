@@ -1,5 +1,5 @@
 > **Brand Kit & Strategy Owners:** Product Team + Marketing Team (Joint Owners)  
-> **Approved Logos (26 Dec 2026):** **Falah Compo** — Architectural Vault Link (Canva `MAHezjGfyv0`) · **Nur Falah** — Sunrise Arch (Canva `MAHezkbalb0`)
+> **Approved Logos (26 Dec 2026):** **Falah Compo** — Architectural Vault Link (Canva `MAHezjGfyv0`) · **Nur Falah** — Sunrise Arch (Canva `MAHezkbalb0`) · **Falah Consultancy Limited** — Ivory Reverse Seal (Canva `MAHezle8Iao`)
 
 # Falah Standard Brand Identity & Unified UI Design System
 
