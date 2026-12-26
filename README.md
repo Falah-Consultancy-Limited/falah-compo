@@ -48,6 +48,12 @@ Islamic succession cases move between banks, trustees, legal advisers, and famil
 
 ---
 
+## Announcements & Press Releases
+
+Full release archive: [`press-releases/`](./press-releases/)
+
+- **26 Dec 2026 — Falah Compo & Nur Falah Launch Press Releases:** [GitHub copy](./press-releases/2026-12-26-falah-compo-and-nur-falah.md) · [Falah Compo on Iqra Times](https://iqra.falahos.my/falah-compo-self-hosted-islamic-succession-connector/) · [Nur Falah Beta on Iqra Times](https://iqra.falahos.my/nur-falah-public-beta-telegram-mini-app/)
+
 ## Related Products & Announcements
 
 - **Falah Compo Press Release (26 Dec 2026):** [Self-Hosted Islamic Succession Connector](https://iqra.falahos.my/falah-compo-self-hosted-islamic-succession-connector/)
