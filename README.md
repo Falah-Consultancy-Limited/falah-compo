@@ -1,3 +1,5 @@
+<p align="left"><img src="./brand/logos/falah-compo-180.png" alt="Falah Compo logo" width="96"></p>
+
 # Falah Compo
 
 **Falah Compo** is a self-hosted, stateless **Islamic Succession Connector** (API gateway and operator console) for Islamic financial institutions, trustees, advisers, and systems integrators.
