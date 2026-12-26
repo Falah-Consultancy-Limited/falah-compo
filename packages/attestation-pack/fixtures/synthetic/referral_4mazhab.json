@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "zero_pii": true,
+  "note": "100% synthetic test fixtures for CI/QA pipelines. Contains zero real customer data.",
+  "fixtures": [
+    {
+      "referral_id": "syn-ref-hanafi-001",
+      "madhab": "hanafi",
+      "status": "RECEIVED",
+      "authority_version": "v1.0",
+      "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "referral_id": "syn-ref-maliki-002",
+      "madhab": "maliki",
+      "status": "UNDER_REVIEW",
+      "authority_version": "v1.0",
+      "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    {
+      "referral_id": "syn-ref-shafii-003",
+      "madhab": "shafii",
+      "status": "DOCS_ACKNOWLEDGED",
+      "authority_version": "v1.0",
+      "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000003"
+    },
+    {
+      "referral_id": "syn-ref-hanbali-004",
+      "madhab": "hanbali",
+      "status": "AUTHORITY_RECORDED",
+      "authority_version": "v1.0",
+      "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000004"
+    }
+  ]
+}

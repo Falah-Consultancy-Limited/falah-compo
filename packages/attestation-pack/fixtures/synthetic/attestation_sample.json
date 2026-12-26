@@ -1,0 +1,25 @@
+{
+  "service": "falah-compo",
+  "endpoint": "/v1/audit/attestation",
+  "simulated": true,
+  "zero_pii": true,
+  "retains": [
+    "referral_id",
+    "status_code",
+    "timestamp_utc",
+    "sha256_hash",
+    "authority_record_ref"
+  ],
+  "excludes": [
+    "names",
+    "identity_numbers",
+    "account_numbers",
+    "full_balances",
+    "documents"
+  ],
+  "signature": {
+    "alg": "Ed25519",
+    "key_id": "synthetic-demo-key-01",
+    "value": "REPLACE_WITH_LIVE_SIGNATURE_FROM_GATEWAY"
+  }
+}
