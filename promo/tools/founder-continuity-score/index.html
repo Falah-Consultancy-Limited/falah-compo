@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>5-Item Founder Continuity Score · Free Readiness Check</title>
+  <meta name="description" content="If you were offline for 30 days, could your family unlock your Stripe, AWS, GitHub, and crypto payouts? Check your Founder Continuity Score in 60 seconds." />
+  <meta property="og:title" content="5-Item Founder Continuity Score" />
+  <meta property="og:description" content="A free 60-second check for solo founders, indie hackers, and digital creators. Zero login, zero data collected." />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --emerald: #0D5C54;
+      --emerald-soft: rgba(13, 92, 84, 0.08);
+      --gold: #C9A84C;
+      --ink: #18201E;
+      --muted: #5A6663;
+      --border: rgba(24, 32, 30, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      padding: 28px 18px 56px;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 5px 10px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 32px; line-height: 1.16; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .lede { font-size: 16px; color: var(--muted); margin-bottom: 26px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(24, 32, 30, 0.04);
+    }
+    .q-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    .q-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .opts { display: flex; gap: 10px; flex-wrap: wrap; }
+    .opt {
+      flex: 1;
+      min-width: 110px;
+      text-align: center;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #FFF;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .result {
+      display: none;
+      margin-top: 24px;
+      background: var(--card);
+      border: 2px solid var(--emerald);
+      border-radius: 14px;
+      padding: 26px 24px;
+    }
+    .result.show { display: block; }
+    .score-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .score-num { font-size: 46px; font-weight: 800; color: var(--emerald); line-height: 1; }
+    .score-tag { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 10px; border-radius: 4px; background: var(--emerald-soft); color: var(--emerald); }
+    .gaps { margin: 14px 0 20px; padding-left: 18px; font-size: 14px; color: var(--ink); }
+    .gaps li { margin-bottom: 6px; }
+    .cta-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--emerald);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 18px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .cta-primary:hover { filter: brightness(1.06); }
+    .cta-secondary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+    .share-row { display: flex; gap: 10px; margin-top: 12px; }
+    .share-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .foot { margin-top: 28px; font-size: 12px; color: var(--muted); text-align: center; }
+    .foot a { color: var(--emerald); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge">Free 60-Second Check · Zero Data Stored</div>
+    <h1>If you were offline for 30 days, could your family unlock your business?</h1>
+    <p class="lede">
+      Built for solo founders, indie hackers, and online creators. Answer 5 quick questions in your browser to spot single points of failure.
+    </p>
+
+    <div id="questions"></div>
+
+    <section id="result" class="result" aria-live="polite">
+      <div class="score-row">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Your Continuity Score</div>
+          <div class="score-num"><span id="score-val">0</span>/100</div>
+        </div>
+        <div id="score-tag" class="score-tag">At Risk</div>
+      </div>
+      <p id="score-msg" style="font-size:14.5px;color:var(--muted);margin-bottom:8px;"></p>
+      <ul id="gap-list" class="gaps"></ul>
+
+      <a id="cta-gumroad" class="cta-primary" href="https://alfalahtech.gumroad.com/l/nrpmcc?utm_source=tool&utm_medium=continuity_score&utm_campaign=loop1_b2c">
+        Get the Founder Continuity Checklist ($19 USD)
+      </a>
+      <a class="cta-secondary" href="https://store.falahos.my?utm_source=tool&utm_medium=continuity_score&utm_campaign=loop1_b2c_vault">
+        Upgrade to Full Amanah Home Living Vault ($29.99 USD)
+      </a>
+      <a class="cta-secondary" href="https://nur.falahos.my?startapp=ref_continuity_score">
+        Run Free 4-Mazhab Faraid &amp; Zakat Check in Telegram
+      </a>
+
+      <div class="share-row">
+        <button id="copy-btn" class="share-btn" type="button">Copy my score summary</button>
+      </div>
+    </section>
+
+    <p class="foot">
+      Educational continuity tool only, not legal advice. Calculations run 100% in your browser; zero answers are stored or sent anywhere.
+    </p>
+  </main>
+
+  <script>
+    const ITEMS = [
+      {
+        id: "payouts",
+        title: "1. Revenue & Payout Access",
+        sub: "Does your spouse or trusted contact know which accounts receive money (Stripe, Polar, Gumroad, Wise, payout bank)?",
+        gap: "Document where revenue lands (without storing raw passwords)."
+      },
+      {
+        id: "infra",
+        title: "2. Domains, Hosting & Kill-Switch",
+        sub: "Could someone keep your critical servers online or safely cancel recurring AWS, Vercel, and Cloudflare bills?",
+        gap: "Write a 1-page infrastructure map with keep-alive vs cancel rules."
+      },
+      {
+        id: "code",
+        title: "3. GitHub & Admin Recovery",
+        sub: "Is there a documented recovery path for your GitHub, email, and domain registrar if 2FA on your phone is unreachable?",
+        gap: "Store offline recovery instructions and a second trusted contact."
+      },
+      {
+        id: "assets",
+        title: "4. Personal & Crypto Inventory",
+        sub: "Do you have a single updated sheet listing brokerage, savings, crypto, and family liabilities?",
+        gap: "Consolidate scattered assets onto one private offline registry."
+      },
+      {
+        id: "wasiyyah",
+        title: "5. Written Will / Handoff Note",
+        sub: "Do you have a plain-English written handoff note or draft Wasiyyah reviewed (or queued for review) by a lawyer?",
+        gap: "Prepare a draft handoff note and schedule legal review."
+      }
+    ];
+
+    const answers = {};
+    const qWrap = document.getElementById("questions");
+
+    ITEMS.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="q-title">${item.title}</div>
+        <div class="q-sub">${item.sub}</div>
+        <div class="opts">
+          <button type="button" class="opt" data-id="${item.id}" data-val="20">Yes (20)</button>
+          <button type="button" class="opt" data-id="${item.id}" data-val="10">Partial (10)</button>
+          <button type="button" class="opt" data-id="${item.id}" data-val="0">No (0)</button>
+        </div>
+      `;
+      qWrap.appendChild(card);
+    });
+
+    qWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const val = Number(btn.dataset.val);
+      answers[id] = val;
+      btn.parentElement.querySelectorAll(".opt").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateResult();
+    });
+
+    let lastScore = 0;
+    function updateResult() {
+      if (Object.keys(answers).length < ITEMS.length) return;
+      const total = Object.values(answers).reduce((a, b) => a + b, 0);
+      lastScore = total;
+      document.getElementById("score-val").textContent = String(total);
+      const tag = document.getElementById("score-tag");
+      const msg = document.getElementById("score-msg");
+      if (total >= 80) {
+        tag.textContent = "Strong";
+        msg.textContent = "Solid foundation. Keep it current with a 10-minute quarterly check.";
+      } else if (total >= 50) {
+        tag.textContent = "Exposed";
+        msg.textContent = "A few missing links could freeze payouts or lock out your family for months.";
+      } else {
+        tag.textContent = "High Risk";
+        msg.textContent = "Your business currently depends on you being reachable every single day.";
+      }
+
+      const gaps = ITEMS.filter((i) => (answers[i.id] || 0) < 20);
+      const gapList = document.getElementById("gap-list");
+      gapList.innerHTML = gaps.length
+        ? gaps.map((g) => `<li>${g.gap}</li>`).join("")
+        : "<li>No major gaps flagged. Review again next quarter.</li>";
+
+      document.getElementById("result").classList.add("show");
+      document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const text = `My Founder Continuity Score is ${lastScore}/100. Check yours free in 60s (zero data stored).`;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-btn").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("copy-btn").textContent = "Copy my score summary"; }, 1800);
+      } catch {
+        document.getElementById("copy-btn").textContent = text;
+      }
+    });
+  </script>
+</body>
+</html>
